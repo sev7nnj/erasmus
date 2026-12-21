@@ -14,7 +14,7 @@ Depois abre http://localhost:8000 (não abras o index.html com duplo clique: o n
 Ficheiros
 - index.html: a aplicação (HTML, CSS e JavaScript).
 - geo.json e world.json: contornos dos países para o mapa.
-- vendor/: bibliotecas Leaflet, MarkerCluster e SheetJS (Excel), incluídas localmente.
+- vendor/: bibliotecas Leaflet, MarkerCluster, SheetJS (Excel) e Three.js (globo 3D), incluídas localmente.
 - Tipos de letra: carregados do Google Fonts quando há ligação à internet; sem ligação usa letras do sistema.
 
 Limites (protótipo)

@@ -266,6 +266,53 @@ svg text{font-family:var(--f-body)}
 .chip.fora{background:#DCE9F4;color:#14405f;border-color:transparent}
 :root[data-theme=dark] .chip.fora{background:#1c3347;color:#bcd8ee}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.fora{background:#1c3347;color:#bcd8ee}}
+.subwrap{padding-top:14px;padding-bottom:0}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.subnav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.subnav a:hover{color:var(--ink);border-color:var(--brand)}
+.subnav a[aria-current="page"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.subwrap + .wrap{padding-top:18px !important}
+
+.pin.cfo,.sw.cfo{background:#2f6f9f;color:#fff}
+details.more{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}
+details.more>summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink);list-style:revert}
+details.more[open]>summary{margin-bottom:4px}
+
+a.step{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--surface);min-width:0}
+a.step:hover{border-color:var(--brand)}
+a.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);font-weight:800;font-size:.85rem}
+a.step.done{background:var(--brand-soft);border-color:transparent}
+a.step.done .n{background:var(--brand);color:#fff}
+
+/* Globo 3D */
+.globo{position:relative;flex:1;min-height:340px;overflow:hidden;z-index:1;touch-action:none;background:radial-gradient(90% 80% at 50% 42%,#14382d 0,#0b221b 55%,#06130f 100%);outline-offset:-3px}
+.globo .gcanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.globo.grab .gcanvas{cursor:grabbing}
+.gload{position:absolute;inset:0;display:grid;place-items:center;color:#cfe6da;font-weight:600;z-index:2}
+.gctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.gbtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(10,30,24,.72);color:#eaf5ee;font-size:1.25rem;font-weight:700;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.gbtn:hover{background:rgba(31,107,79,.85)}
+.gbtn[aria-pressed="true"]{background:rgba(31,107,79,.9);border-color:rgba(224,181,74,.7)}
+.ghint{position:absolute;left:50%;transform:translateX(-50%);top:10px;font-size:.72rem;color:rgba(223,238,230,.78);background:rgba(10,30,24,.55);padding:4px 12px;border-radius:99px;z-index:3;pointer-events:none;white-space:nowrap;max-width:calc(100% - 80px);overflow:hidden;text-overflow:ellipsis}
+.glab{position:absolute;left:0;top:0;pointer-events:none;z-index:3;font-size:.74rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6);white-space:nowrap;will-change:transform}
+.glab.home{color:#f2cf73}
+.glab.sel{background:rgba(10,30,24,.82);border:1px solid rgba(255,255,255,.3);padding:2px 8px;border-radius:99px;text-shadow:none}
+.gtip{position:absolute;z-index:4;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;line-height:1.35;box-shadow:var(--shadow);max-width:260px}
+.legend{z-index:600}
+@media(max-width:1100px){.ghint{display:none}}
+
+.glab.top{font-size:.68rem;font-weight:600;color:#e9f4ee;opacity:0;transition:opacity .3s;background:rgba(10,30,24,.72);padding:1px 7px;border-radius:99px;text-shadow:none}
+.glab.top b{color:#f2cf73}
+.glab.hl{background:rgba(255,255,255,.95);color:#0b221b;text-shadow:none;border-color:transparent}
+.hero-viz .minimap.globo{height:420px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;min-height:0}
+.hcap{position:absolute;left:14px;bottom:14px;z-index:5;background:rgba(10,30,24,.84);color:#eaf5ee;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px;font-size:.88rem;line-height:1.35;backdrop-filter:blur(6px);max-width:calc(100% - 28px);animation:capin .6s cubic-bezier(.2,.8,.2,1)}
+.hcap span{font-size:.76rem;opacity:.82}
+@keyframes capin{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vtout .18s ease both}
+::view-transition-new(root){animation:vtin .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0}}
+@keyframes vtin{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.hcap{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
 
 /* required styles */
 
@@ -953,6 +1000,7 @@ if(!window.claude)window.claude={use:async n=>n==="downloads"?{save:async({filen
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
+<script>window.THREE_SRC="vendor/three.min.js";</script>
 <script>
 /* ===== DADOS DE DEMONSTRAÇÃO — TODOS SIMULADOS (exceto os valores de bolsa, ver BOLSAS.fonte) ===== */
 const SIM = 'Dados simulados';
@@ -1709,7 +1757,7 @@ const PAIS_EUROPA = c => !!(PAISES[c] && !PAISES[c].fora);
 function paisCod(t) {
   const x = String(t || '').trim(); if (!x) return null; const up = x.toUpperCase(); let cod = null;
   if (PAISES[up] || PAIS_TAB[up]) cod = up; else { const q = norm(x); cod = Object.keys(PAISES).find(k => norm(PAISES[k].n) === q) || Object.keys(PAIS_TAB).find(k => norm(PAIS_TAB[k][0]) === q) || null; }
-  if (cod && !PAISES[cod] && PAIS_TAB[cod]) PAISES[cod] = { n: PAIS_TAB[cod][0], g: null, iso: PAIS_TAB[cod][1], l: PAIS_TAB[cod][2], fora: true };
+  if (cod && !PAISES[cod] && PAIS_TAB[cod]) PAISES[cod] = { n: PAIS_TAB[cod][0], g: null, iso: PAIS_TAB[cod][1], l: PAIS_TAB[cod][2], fora: true }; if (cod && PAISES[cod] && PAISES[cod].iso && typeof ISO2COD !== 'undefined') ISO2COD[PAISES[cod].iso] = cod;
   return cod;
 }
 function validarAcordos(rows) {
@@ -1780,9 +1828,8 @@ function uniOpts(sel, extra, maxLen) {
   return [...s].filter(i => UNI[i]).sort((a, b) => uniLabel(UNI[a]).localeCompare(uniLabel(UNI[b]), 'pt')).map(i => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(maxLen ? uniLabel(UNI[i]).slice(0, maxLen) : uniLabel(UNI[i]))}</option>`).join('');
 }
 function provChips(u) {
-  const c = CIDADES[u.cidade];
-  if (u.fora) return `<span class="chip fora">Fora da Europa · ${esc(u.redeNome || (FORA_META.redes[u.rede] || {}).n || 'Outro')}</span><span class="chip warn">${u.rede === 'IMP' ? 'Importado (demonstração)' : 'Rede da UC · vagas a confirmar'}</span><span class="chip sim">Indicadores da cidade: estimados</span>`;
-  return (u.oficial ? '<span class="chip ok">Acordo: lista oficial UC 2027/28</span>' : '<span class="chip sim">Acordo importado (demonstração)</span>') + `<span class="chip sim">Indicadores da cidade: ${c.est ? 'estimados' : 'simulados'}</span>`;
+  if (u.fora) return `<span class="chip fora">Fora da Europa · ${esc(u.redeNome || (FORA_META.redes[u.rede] || {}).n || 'Outro')}</span>`;
+  return u.oficial ? '<span class="chip ok">Acordo oficial UC 2027/28</span>' : '<span class="chip sim">Acordo importado (demonstração)</span>';
 }
 const MESES_T = n => n + (n === 1 ? ' mês' : ' meses');
 const CIC_T = a => a.map(c => c + '.º').join(' e ') + ' ciclo';
@@ -1892,16 +1939,16 @@ function mkMap(el, o) {
   m._geo = geo; MAPS.push(m); return m;
 }
 function pinIcon(it, flags) {
-  const gr = flags.gone; const c = gr ? 'cgr' : cls(it.total), txt = flags.gone ? '×' : Math.round(it.total);
+  const gr = flags.gone; const c = gr ? 'cgr' : it.u.fora ? 'cfo' : cls(it.total), txt = flags.gone ? '×' : Math.round(it.total);
   return L.divIcon({ className: '', html: `<div class="pin ${c}${flags.fav ? ' fav' : ''}${flags.sel ? ' sel' : ''}${flags.gone ? ' gone' : ''}${flags.conf ? ' conf' : ''}${flags.d != null ? ' in' : ''}"${flags.d != null ? ' style="animation-delay:' + flags.d + 'ms"' : ''}>${txt}</div>`, iconSize: [38, 38], iconAnchor: [19, 19] });
 }
 function clusterGroup() {
   return L.markerClusterGroup({ maxClusterRadius: 42, showCoverageOnHover: false, spiderfyOnMaxZoom: true, iconCreateFunction: cl => { const n = cl.getChildCount(); return L.divIcon({ html: `<div class="cl">${n}</div>`, className: '', iconSize: [44, 44] }); } });
 }
-function destroyMaps() { try { clearPlanes(); tourStop(); } catch (e) { } while (MAPS.length) { const m = MAPS.pop(); try { m.stop(); m.off(); m.remove(); } catch (e) { } } MAPREF = null; }
+function destroyMaps() { try { clearPlanes(); tourStop(); heroStop(); } catch (e) { } while (MAPS.length) { const m = MAPS.pop(); try { m.stop(); m.off(); m.remove(); } catch (e) { } } MAPREF = null; try { if (typeof GLOBO !== 'undefined' && GLOBO) { GLOBO.dispose(); GLOBO = null; } } catch (e) { } }
 
 /* ===== CASCA DA APLICAÇÃO, ROTAS, AUTENTICAÇÃO, PÁGINA INICIAL, QUESTIONÁRIO ===== */
-const IC = { play: 'M6 4l14 8-14 8z', plane: 'M22 2L11 13M22 2l-7 20-4-9-9-4z', users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', museum: 'M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z', leaf: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6', cap: 'M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5', heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z', x: 'M18 6L6 18M6 6l12 12', scale: 'M12 3v18M5 7h14M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z', search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4', moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', undo: 'M3 7v6h6M3 13a9 9 0 1 0 3-7', plus: 'M12 5v14M5 12h14', check: 'M20 6L9 17l-5-5', pin: 'M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', map: 'M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16', star: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z', user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9' };
+const IC = { sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4', globe: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', refresh: 'M21 12a9 9 0 1 1-3-6.7M21 3v6h-6', play: 'M6 4l14 8-14 8z', plane: 'M22 2L11 13M22 2l-7 20-4-9-9-4z', users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', museum: 'M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z', leaf: 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6', cap: 'M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5', heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z', x: 'M18 6L6 18M6 6l12 12', scale: 'M12 3v18M5 7h14M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z', search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4', moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', undo: 'M3 7v6h6M3 13a9 9 0 1 0 3-7', plus: 'M12 5v14M5 12h14', check: 'M20 6L9 17l-5-5', pin: 'M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', map: 'M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16', star: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z', user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9' };
 const ic = (n, s) => `<svg width="${s || 18}" height="${s || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const LOGO = `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="var(--gold)" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="3.6" ry="8.5" fill="none" stroke="var(--gold)" stroke-width="1.4"/><path d="M7.5 16h17" stroke="var(--gold)" stroke-width="1.4"/><circle cx="22.5" cy="9.5" r="2.4" fill="var(--on-brand)"/></svg>`;
 const NAV = {
@@ -1909,6 +1956,14 @@ const NAV = {
   coord: [['coordenacao', 'Coordenação'], ['academico', 'Académico'], ['comunidade', 'Comunidade'], ['mapa', 'Mapa']],
   admin: [['admin', 'Administração'], ['coordenacao', 'Coordenação'], ['comunidade', 'Comunidade'], ['mapa', 'Mapa']]
 };
+/* menu do estudante em 4 grupos; cada grupo mostra uma barra de sub-separadores */
+const NAVG = { student: [
+  { t: 'Mapa', subs: [['mapa', 'Mapa']] },
+  { t: 'O meu percurso', subs: [['painel', 'Painel'], ['perfil', 'Perfil'], ['processo', 'Processo e prazos'], ['financas', 'Finanças']] },
+  { t: 'Simuladores', subs: [['viagens', 'Viagens'], ['academico', 'Académico'], ['colocacao', 'Colocação'], ['assistente', 'Assistente']] },
+  { t: 'Comunidade', subs: [['comunidade', 'Comunidade'], ['together', 'Erasmus Together']] }] };
+const grupoDe = (rl, r) => (NAVG[rl] || []).find(g => g.subs.some(s => s[0] === r));
+function subnavHTML(rl, r) { const g = grupoDe(rl, r); if (!g || g.subs.length < 2) return ''; return `<div class="wrap subwrap"><nav class="subnav" aria-label="${esc(g.t)}">${g.subs.map(s => `<a href="#${s[0]}" ${r === s[0] ? 'aria-current="page"' : ''}>${s[1]}</a>`).join('')}</nav></div>`; }
 const GUARD = { academico: 'any', comunidade: 'any', privacidade: 'any', painel: 's', processo: 's', perfil: 's', financas: 's', viagens: 's', colocacao: 's', together: 's', assistente: 's', coordenacao: 'c', admin: 'a' };
 const ROLE_N = { student: 'Estudante', coord: 'Coordenador de mobilidade', admin: 'Administrador institucional' };
 function curRoute() { const h = (location.hash || '#inicio').slice(1) || 'inicio'; return h.indexOf('uni-') === 0 ? ['uni', h.slice(4)] : [h, null]; }
@@ -1924,7 +1979,7 @@ function header() {
   const r = curRoute()[0], rl = role(), nav = rl ? NAV[rl] : [['inicio', 'Início'], ['mapa', 'Explorar o mapa']];
   const th = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), p = PA();
   $('#hdr').innerHTML = `<a class="logo" href="#${rl ? NAV[rl][0][0] : 'inicio'}" aria-label="UC Mobility Match, início">${LOGO}<span>UC Mobility <b>Match</b></span></a>
-  <nav class="nav" aria-label="Principal">${nav.map(n => `<a href="#${n[0]}" ${r === n[0] ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
+  <nav class="nav" aria-label="Principal">${NAVG[rl] ? NAVG[rl].map(g => `<a href="#${g.subs[0][0]}" ${g.subs.some(s => s[0] === r) ? 'aria-current="page"' : ''}>${g.t}</a>`).join('') : nav.map(n => `<a href="#${n[0]}" ${r === n[0] ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
   <div class="tools">
     ${p && p.demo && rl === 'student' ? `<label class="sr" for="persona">A ver como</label><select id="persona" class="persona" data-chg="persona"><option value="demoA" ${p.id === 'demoA' ? 'selected' : ''}>Estudante A (mestrado)</option><option value="demoB" ${p.id === 'demoB' ? 'selected' : ''}>Estudante B (licenciatura)</option>${Object.values(ST.profiles).filter(x => !x.demo).map(x => `<option value="${x.id}" ${p.id === x.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>` : ''}
     <button class="icon-btn" data-act="theme" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro">${ic(th === 'dark' ? 'sun' : 'moon')}</button>
@@ -1932,13 +1987,15 @@ function header() {
   </div>`;
 }
 function render() {
+  UI.renderedHash = location.hash;
   { const a = document.activeElement; if (a && a !== document.body && a.closest && a.closest('#main') && typeof a.blur === 'function') { try { a.blur(); } catch (e) {} } }
   destroyMaps(); const [name, arg] = curRoute(), rl = role(), g = GUARD[name]; const v = VIEWS[name];
   if (name === 'mapa' && !rl) { startSession('student', 'demoA'); }
   if (!v) { location.hash = rl ? NAV[rl][0][0] : 'inicio'; return; }
   if ((g && !rl) || (g === 's' && rl !== 'student') || (g === 'c' && rl !== 'coord' && rl !== 'admin') || (g === 'a' && rl !== 'admin')) { if (!rl) { toast('Entra ou experimenta a demonstração para continuar.'); } location.hash = rl ? NAV[rl][0][0] : 'inicio'; return; }
   if (rl && name === 'inicio') { location.hash = NAV[rl][0][0]; return; }
-  header(); const mn = $('#main'); const entra = UI.lastRoute !== name; mn.classList.toggle('enter', entra && name !== 'mapa'); mn.innerHTML = v.html(arg); if (v.after) v.after(arg); if (entra && name !== 'mapa') contar(mn);
+  if (rl === 'student') { ST.vis = ST.vis || {}; if (!ST.vis[name]) { ST.vis[name] = 1; save(); } }
+  header(); const mn = $('#main'); const entra = UI.lastRoute !== name; mn.classList.toggle('enter', entra && name !== 'mapa'); mn.innerHTML = (name !== 'mapa' ? subnavHTML(rl, name) : '') + v.html(arg); if (v.after) v.after(arg); if (entra && name !== 'mapa') contar(mn);
   if (UI.lastRoute !== name) { window.scrollTo(0, 0); } UI.lastRoute = name; document.title = 'UC Mobility Match';
 }
 function startSession(r, pid) {
@@ -1997,9 +2054,14 @@ VIEWS.inicio = {
     <section class="sec alt"><div class="wrap" style="max-width:860px"><h2>Perguntas frequentes</h2><div style="margin-top:12px">${FAQ.map(f => `<details class="faq"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></div></section>`;
   },
   after() {
-    const el = $('#minimap'); if (!el) return; const m = mkMap(el, { wheel: false, center: [49, 14], zoom: 3.5 }); if (!m) return;
-    const ev = evaluateAll(PERSONA_A(), defaultWeights()).filter(e => e.elig.status !== 'x').sort((a, b) => b.total - a.total).slice(0, 14), cg = clusterGroup();
-    ev.forEach(e => { const mk = L.marker([e.c.lat, e.c.lon], { icon: pinIcon(e, {}), title: e.c.nome, alt: e.c.nome }); mk.bindPopup(`<b>${esc(e.c.nome)}</b><br>${esc(e.u.nome)}<br>Compatibilidade de exemplo: ${Math.round(e.total)}%`); cg.addLayer(mk); }); m.addLayer(cg); homeMarker(m); ev.slice(0, 5).forEach(e => { const pts = arcPts(ORIGEM.lat, ORIGEM.lon, e.c.lat, e.c.lon); window.L.polyline(pts, { color: cv('--gold'), weight: 2, opacity: .85, className: 'arc', interactive: false }).addTo(m); planeOn(m, pts, cv('--brand'), 5200); });
+    const el = $('#minimap'); if (!el) return;
+    const ev = evaluateAll(PERSONA_A(), defaultWeights()).filter(e => e.elig.status !== 'x').sort((a, b) => b.total - a.total).slice(0, 14);
+    const mini = () => { el.classList.remove('globo'); el.innerHTML = ''; el.removeAttribute('role'); const m = mkMap(el, { wheel: false, center: [49, 14], zoom: 3.5 }); if (!m) return; const cg = clusterGroup();
+      ev.forEach(e => { const mk = L.marker([e.c.lat, e.c.lon], { icon: pinIcon(e, {}), title: e.c.nome, alt: e.c.nome }); mk.bindPopup(`<b>${esc(e.c.nome)}</b><br>${esc(e.u.nome)}<br>Compatibilidade de exemplo: ${Math.round(e.total)}%`); cg.addLayer(mk); }); m.addLayer(cg); homeMarker(m); ev.slice(0, 5).forEach(e => { const pts = arcPts(ORIGEM.lat, ORIGEM.lon, e.c.lat, e.c.lon); window.L.polyline(pts, { color: cv('--gold'), weight: 2, opacity: .85, className: 'arc', interactive: false }).addTo(m); planeOn(m, pts, cv('--brand'), 5200); }); };
+    if (UI.proj === 'plano' || !GLOBE_CAP()) { mini(); return; }
+    el.classList.add('globo'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Globo 3D com destinos de exemplo a partir de Coimbra. Arrasta para rodar e clica num ponto para ver no mapa.'); el.innerHTML = '<div class="gload" role="status">A carregar o globo 3D…</div>';
+    const vz = el.parentElement; vz.querySelectorAll('.ph').forEach(x => x.remove()); const cap = document.createElement('div'); cap.className = 'hcap'; cap.id = 'hcap'; cap.setAttribute('aria-live', 'off'); cap.innerHTML = '<b>Coimbra</b> como ponto de partida'; vz.appendChild(cap);
+    heroGlobo(el, ev).then(ok => { if (ok) return; cap.remove(); mini(); });
   }
 };
 ACT.descobrir = () => { if (!ST.sess) authDlg('reg'); else go('perfil'); };
@@ -2079,20 +2141,22 @@ function listaVisivel() {
 }
 function filtrosHTML() {
   const p = PA(), dec = DEC(), ev = EV(); const cnt = { ok: 0, conf: 0, excl: 0 }; ev.forEach(e => { const s = statusOf(e, dec); if (cnt[s] != null) cnt[s]++; });
-  const w = normW(p.pesos);
-  return `<h3>Critérios</h3><p class="small muted" style="margin:4px 0 10px">Move os cursores e o ranking e o mapa atualizam-se de imediato. Os pesos normalizam para 100%.</p>
-  ${CRITERIOS.map(c => `<div class="scale" style="grid-template-columns:1fr 44px"><label for="w_${c.k}">${c.n}</label><output class="num small" id="wo_${c.k}">${Math.round(w[c.k])}%</output><input id="w_${c.k}" style="grid-column:1/-1" type="range" min="0" max="40" value="${p.pesos[c.k]}" data-w="${c.k}"></div>`).join('')}
-  <div class="row" style="margin:10px 0"><button class="btn ghost sm" data-act="resetPesos">${ic('undo', 15)} Pesos iniciais</button></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>Filtros</h3>
-  <div class="stack" style="margin-top:8px">${chkM('soElegiveis', 'Só destinos elegíveis', 'Esconde os comprovadamente incompatíveis (' + cnt.excl + ').')}${chkM('mostraConf', 'Mostrar “A confirmar”', cnt.conf + ' destino(s) com elegibilidade por confirmar, a cinzento.')}${chkM('mostraElim', 'Mostrar eliminados', 'Para os recuperares.')}
+  const w = normW(p.pesos), nElim = dec.elim.length + dec.elimPais.length;
+  return `<h3>Filtros</h3>
+  <div class="stack" style="margin-top:8px">${chkM('soElegiveis', 'Só destinos elegíveis', 'Esconde os comprovadamente incompatíveis (' + cnt.excl + ').')}${chkM('mostraConf', 'Mostrar “A confirmar”', cnt.conf + ' destino(s) por confirmar.')}
   <label class="f">Programa<select data-ui="progF"><option value="">Todos (Erasmus+ e fora da Europa)</option><option value="eu" ${UI.progF === 'eu' ? 'selected' : ''}>Erasmus+ (Europa)</option><option value="fora" ${UI.progF === 'fora' ? 'selected' : ''}>Fora da Europa (${UNIS.filter(u => u.fora).length})</option></select></label>
   <label class="f">País<select data-ui="paisF"><option value="">Todos</option>${[...new Set(UNIS.filter(u => UI.progF === 'fora' ? u.fora : UI.progF === 'eu' ? !u.fora : true).map(u => u.pais))].sort((a, b) => PAIS_N(a).localeCompare(PAIS_N(b), 'pt')).map(c => `<option value="${c}" ${UI.paisF === c ? 'selected' : ''}>${PAIS_N(c)}</option>`).join('')}</select></label>
   <label class="f">Semestre<select data-ui="semF"><option value="">Qualquer</option><option value="1" ${UI.semF === '1' ? 'selected' : ''}>1.º semestre</option><option value="2" ${UI.semF === '2' ? 'selected' : ''}>2.º semestre</option></select></label>
   <label class="f">Custo líquido mensal máximo <span class="hint" id="liqo">${UI.maxLiq > 0 ? money(UI.maxLiq) : 'sem limite'}</span><input type="range" min="0" max="900" step="25" value="${UI.maxLiq}" data-ui="maxLiq" data-t="num"></label></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row sp"><h3>Eliminados</h3>${dec.elim.length || dec.elimPais.length ? `<button class="btn ghost sm" data-act="recuperarTudo">Recuperar tudo</button>` : ''}</div>
-  <div class="tagrow" style="margin-top:8px">${dec.elimPais.map(c => `<span class="chip bad">${PAIS_N(c)} <button data-act="recPais" data-c="${c}" aria-label="Recuperar ${PAIS_N(c)}">${ic('undo', 13)}</button></span>`).join('')}${dec.elim.map(id => `<span class="chip">${esc(CIDADES[UNI[id].cidade].nome)} <button data-act="rec" data-u="${id}" aria-label="Recuperar ${esc(UNI[id].nome)}">${ic('undo', 13)}</button></span>`).join('')}${!dec.elim.length && !dec.elimPais.length ? '<span class="small muted">Nada eliminado.</span>' : ''}</div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row sp"><h3>Histórico de decisões</h3>${dec.hist.length ? `<button class="btn ghost sm" data-act="limparHist">Limpar</button>` : ''}</div>
-  <ol style="padding-left:18px;margin:8px 0 0" class="small">${dec.hist.slice(0, 8).map(h => `<li>${esc(h.t)} <span class="muted">· ${new Date(h.ts).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}</span></li>`).join('') || '<li class="muted" style="list-style:none;margin-left:-18px">Ainda sem decisões.</li>'}</ol>`;
+  <details class="more" data-det="critAberto" ${UI.critAberto ? 'open' : ''} style="margin-top:14px"><summary>Personalizar critérios (pesos)</summary>
+    <p class="small muted" style="margin:8px 0 10px">Move os cursores e o ranking e o mapa atualizam-se de imediato. Os pesos normalizam para 100%.</p>
+    ${CRITERIOS.map(c => `<div class="scale" style="grid-template-columns:1fr 44px"><label for="w_${c.k}">${c.n}</label><output class="num small" id="wo_${c.k}">${Math.round(w[c.k])}%</output><input id="w_${c.k}" style="grid-column:1/-1" type="range" min="0" max="40" value="${p.pesos[c.k]}" data-w="${c.k}"></div>`).join('')}
+    <div class="row" style="margin:10px 0 0"><button class="btn ghost sm" data-act="resetPesos">${ic('undo', 15)} Pesos iniciais</button></div></details>
+  <details class="more" data-det="elimAberto" ${UI.elimAberto ? 'open' : ''} style="margin-top:10px"><summary>Eliminados e histórico${nElim ? ' (' + nElim + ')' : ''}</summary>
+    <div class="row sp" style="margin-top:10px"><h4>Eliminados</h4>${nElim ? `<button class="btn ghost sm" data-act="recuperarTudo">Recuperar tudo</button>` : ''}</div>
+    <div class="tagrow" style="margin-top:8px">${dec.elimPais.map(c => `<span class="chip bad">${PAIS_N(c)} <button data-act="recPais" data-c="${c}" aria-label="Recuperar ${PAIS_N(c)}">${ic('undo', 13)}</button></span>`).join('')}${dec.elim.map(id => `<span class="chip">${esc(CIDADES[UNI[id].cidade].nome)} <button data-act="rec" data-u="${id}" aria-label="Recuperar ${esc(UNI[id].nome)}">${ic('undo', 13)}</button></span>`).join('')}${!nElim ? '<span class="small muted">Nada eliminado.</span>' : ''}</div>
+    <div class="row sp" style="margin-top:14px"><h4>Histórico de decisões</h4>${dec.hist.length ? `<button class="btn ghost sm" data-act="limparHist">Limpar</button>` : ''}</div>
+    <ol style="padding-left:18px;margin:8px 0 0" class="small">${dec.hist.slice(0, 8).map(h => `<li>${esc(h.t)} <span class="muted">· ${new Date(h.ts).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })}</span></li>`).join('') || '<li class="muted" style="list-style:none;margin-left:-18px">Ainda sem decisões.</li>'}</ol></details>`;
 }
 const chkM = (k, l, h) => `<label class="chk"><input type="checkbox" data-ui="${k}" data-t="bool" ${UI[k] ? 'checked' : ''}><span>${l}<br><span class="tiny muted">${h}</span></span></label>`;
 function rankingHTML(L) {
@@ -2107,15 +2171,17 @@ VIEWS.mapa = {
     return `<div class="mapwrap"><aside class="pane l" id="pl" aria-label="Filtros e critérios">${filtrosHTML()}</aside>
     <section class="mapcol" aria-label="Mapa e ranking"><div class="maptools"><div class="seg" role="group" aria-label="Vista"><button data-act="vista" data-v="mapa" aria-pressed="${UI.vista === 'mapa'}">${ic('map', 15)} Mapa</button><button data-act="vista" data-v="ranking" aria-pressed="${UI.vista === 'ranking'}">${ic('list', 15)} Ranking</button></div>
     <label class="sr" for="busca">Pesquisar cidade, país ou universidade</label><input id="busca" type="search" placeholder="Pesquisar cidade, país ou universidade" value="${esc(UI.q)}" data-ui="q" list="sug"><datalist id="sug">${UNIS.map(u => `<option value="${esc(CIDADES[u.cidade].nome)}">`).join('')}</datalist>
-    ${UI.vista === 'mapa' ? `<div class="seg" role="group" aria-label="Zona do mapa"><button data-act="zona" data-v="eu" aria-pressed="${UI.zona !== 'mundo'}">Europa</button><button data-act="zona" data-v="mundo" aria-pressed="${UI.zona === 'mundo'}">Mundo</button></div><button class="btn ghost sm" data-act="rotas" aria-pressed="${UI.rotas !== false}">${ic('plane', 15)} Rotas ${UI.rotas !== false ? 'ligadas' : 'desligadas'}</button><button class="btn ghost sm" data-act="tour" aria-pressed="${TOUR ? 'true' : 'false'}">${ic('play', 15)} <span class="tl">Visita guiada</span></button>` : ''}<span class="small muted" id="cnt">${L.length} destinos</span>${UI.cmp.length ? `<button class="btn sm gold" data-act="comparar">Comparar (${UI.cmp.length})</button><button class="btn ghost sm" data-act="limparCmp">Limpar</button>` : ''}</div>
-    <div id="vista" style="display:flex;flex-direction:column;flex:1;min-height:0">${UI.vista === 'mapa' ? '<div id="map" role="application" aria-label="Mapa-mundo interativo com as universidades parceiras"></div>' : rankingHTML(L)}</div>
-    ${UI.vista === 'mapa' ? `<div class="legend" aria-label="Legenda"><b>Compatibilidade</b>${[['c90', '90–100%'], ['c80', '80–89%'], ['c70', '70–79%'], ['c60', '60–69%'], ['c50', 'abaixo de 60%'], ['cgr', 'eliminado'], ['cgr cf', 'contorno tracejado: a confirmar (inclui todos os destinos fora da Europa)']].map(x => `<span><i class="sw ${x[0]}" style="margin:0"></i>${x[1]}</span>`).join('')}<span class="muted">A percentagem não é a probabilidade de colocação. «Elegível» = cumpre o que a lista oficial indica.</span></div>` : ''}</section>
+    ${UI.vista === 'mapa' ? `<div class="seg" role="group" aria-label="Projeção"><button data-act="proj" data-v="globo" aria-pressed="${UI.proj !== 'plano'}">${ic('globe', 15)} Globo 3D</button><button data-act="proj" data-v="plano" aria-pressed="${UI.proj === 'plano'}">Plano</button></div><div class="seg" role="group" aria-label="Zona do mapa"><button data-act="zona" data-v="eu" aria-pressed="${UI.zona !== 'mundo'}">Europa</button><button data-act="zona" data-v="mundo" aria-pressed="${UI.zona === 'mundo'}">Mundo</button></div><button class="btn ghost sm" data-act="rotas" aria-pressed="${UI.rotas !== false}">${ic('plane', 15)} Rotas ${UI.rotas !== false ? 'ligadas' : 'desligadas'}</button><button class="btn ghost sm" data-act="tour" aria-pressed="${TOUR ? 'true' : 'false'}">${ic('play', 15)} <span class="tl">Visita guiada</span></button>` : ''}<span class="small muted" id="cnt">${L.length} destinos</span>${UI.cmp.length ? `<button class="btn sm gold" data-act="comparar">Comparar (${UI.cmp.length})</button><button class="btn ghost sm" data-act="limparCmp">Limpar</button>` : ''}</div>
+    <div id="vista" style="display:flex;flex-direction:column;flex:1;min-height:0">${UI.vista !== 'mapa' ? rankingHTML(L) : UI.proj !== 'plano' ? `<div id="globo" class="globo" tabindex="0" role="application" aria-label="Globo 3D interativo com as universidades parceiras. Setas para rodar, mais e menos para o zoom. O Ranking é a alternativa em lista."><div class="gload" role="status">A carregar o globo 3D…</div><div class="gctl"><button class="gbtn" data-act="gzoom" data-v="in" aria-label="Aproximar">+</button><button class="gbtn" data-act="gzoom" data-v="out" aria-label="Afastar">−</button><button class="gbtn" data-act="gsol" aria-pressed="${UI.sol !== false}" aria-label="Luz do sol em tempo real (dia e noite)" title="Dia e noite em tempo real">${ic('sun', 16)}</button><button class="gbtn" data-act="grodar" aria-pressed="${UI.rodar !== false}" aria-label="Rotação automática">${ic('refresh', 16)}</button></div><div class="ghint">Arrasta para rodar · roda para aproximar · clica num ponto</div></div>` : '<div id="map" role="application" aria-label="Mapa plano interativo com as universidades parceiras"></div>'}</div>
+    ${UI.vista === 'mapa' ? `<div class="legend" aria-label="Legenda"><b>Compatibilidade</b>${[['c90', '90–100%'], ['c80', '80–89%'], ['c70', '70–79%'], ['c60', '60–69%'], ['c50', 'abaixo de 60%'], ['cfo', 'fora da Europa'], ['cgr', 'eliminado'], ['cgr cf', 'contorno tracejado: a confirmar']].map(x => `<span><i class="sw ${x[0]}" style="margin:0"></i>${x[1]}</span>`).join('')}<span class="muted">A percentagem não é a probabilidade de colocação. «Elegível» = cumpre o que a lista oficial indica.</span></div>` : ''}</section>
     <aside class="pane r" id="pr" aria-label="Detalhe da universidade">${detalheHTML()}</aside></div>`;
   },
   after() { if (UI.vista === 'mapa') desenharMapa(true); }
 };
 let MK = {}, CG = null, MAPREF = null, ARCS = null, HOV = null, SELG = null;
-function desenharMapa(fit) {
+const usaGlobo = () => UI.vista === 'mapa' && UI.proj !== 'plano';
+function desenharMapa(fit) { if (usaGlobo()) desenharGlobo(fit); else desenharPlano(fit); }
+function desenharPlano(fit) {
   const el = $('#map'); if (!el) return; const dec = DEC(), L = listaVisivel();
   if (!MAPREF || MAPREF._container !== el) { MAPREF = mkMap(el, { elimPais: dec.elimPais, world: true, hover: true }); ARCS = window.L.layerGroup().addTo(MAPREF); SELG = window.L.layerGroup().addTo(MAPREF); homeMarker(MAPREF); MAPREF.on('dragstart', tourStop); if (!MAPREF) return; CG = clusterGroup(); MAPREF.addLayer(CG); MK = {}; fit = true; }
   CG.clearLayers(); SELG.clearLayers(); MK = {}; const SC = {}; UNIS.forEach(u => { SC[u.id] = SC[u.cidade] = (SC[u.cidade] || 0) + 1; SC[u.id] = SC[u.cidade] - 1; }); MAPREF._geo.setStyle(f => { const c = ISO2COD[f.properties.id], off = c && dec.elimPais.includes(c); return { color: cv('--landline'), weight: .8, fillColor: off ? cv('--land-off') : c ? cv('--land-hi') : cv('--land'), fillOpacity: 1 }; });
@@ -2129,39 +2195,40 @@ function desenharMapa(fit) {
   if (fit && UI.zona === 'mundo') { MAPREF.setView([22, 8], MAPREF.getMinZoom(), { animate: false }); } else if (fit && L.length) { const pts = L.filter(e => e.c.lon > -12).map(e => [e.c.lat, e.c.lon]); const b = window.L.latLngBounds(pts.length ? pts : L.map(e => [e.c.lat, e.c.lon])); MAPREF.fitBounds(b.pad(.25), { maxZoom: 6 }); }
   const c = $('#cnt'); if (c) c.textContent = L.length + ' destinos';
 }
-function refreshAll() { const l = $('#pl'); if (l) { const y = l.scrollTop; l.innerHTML = filtrosHTML(); l.scrollTop = y; } refreshDetalhe(); if (UI.vista === 'mapa') desenharMapa(false); else { const v = $('#vista'); if (v) v.innerHTML = rankingHTML(listaVisivel()); const c = $('#cnt'); if (c) c.textContent = listaVisivel().length + ' destinos'; } }
-function refreshDetalhe() { const r = $('#pr'); if (r) r.innerHTML = detalheHTML(); }
+function refreshAll() { const l = $('#pl'); if (l) { const y = l.scrollTop; l.innerHTML = filtrosHTML(); l.scrollTop = y; } refreshDetalhe(); if (UI.vista === 'mapa') desenharMapa(false); else { const v = $('#vista'); if (v) { const m = flipSnap(v); v.innerHTML = rankingHTML(listaVisivel()); flipPlay(v, m); } const c = $('#cnt'); if (c) c.textContent = listaVisivel().length + ' destinos'; } }
+function refreshDetalhe() { const r = $('#pr'); if (r) { const m = flipSnap(r); r.innerHTML = detalheHTML(); flipPlay(r, m); } }
 function logDec(t) { const d = DEC(); d.hist.unshift({ t, ts: Date.now() }); d.hist = d.hist.slice(0, 60); }
 function detalheHTML() {
   const e = UI.sel ? evOf(UI.sel) : null, dec = DEC();
-  if (!e) { const top = EV().filter(x => x.elig.status !== 'x' && statusOf(x, dec) !== 'elim' && (UI.progF === 'fora' ? x.u.fora : UI.progF === 'eu' ? !x.u.fora : true)).sort((a, b) => b.total - a.total).slice(0, 5); return `<h3>Escolhe uma universidade</h3><p class="small muted" style="margin:6px 0 14px">Seleciona um marcador no mapa ou uma linha do ranking. Os cinco melhores neste momento:</p><div class="stack">${top.map(x => `<button class="btn ghost" style="justify-content:space-between" data-act="sel" data-u="${x.u.id}"><span class="ell" style="text-align:left"><b>${esc(x.c.nome)}</b> <span class="muted small">${esc(x.u.nome)}</span></span><span class="pill ${cls(x.total)}">${Math.round(x.total)}%</span></button>`).join('')}</div>`; }
+  if (!e) { const top = EV().filter(x => x.elig.status !== 'x' && statusOf(x, dec) !== 'elim' && (UI.progF === 'fora' ? x.u.fora : UI.progF === 'eu' ? !x.u.fora : true)).sort((a, b) => b.total - a.total).slice(0, 5); return `${comecaAqui(PA(), dec, perfilCompleto(PA()), true)}<h3>Escolhe uma universidade</h3><p class="small muted" style="margin:6px 0 14px">Seleciona um marcador no mapa ou uma linha do ranking. Os cinco melhores neste momento:</p><div class="stack">${top.map(x => `<button class="btn ghost" style="justify-content:space-between" data-act="sel" data-u="${x.u.id}"><span class="ell" style="text-align:left"><b>${esc(x.c.nome)}</b> <span class="muted small">${esc(x.u.nome)}</span></span><span class="pill ${cls(x.total)}">${Math.round(x.total)}%</span></button>`).join('')}</div>`; }
   const u = e.u, c = e.c, p = PA(), f = finCalc(p, u, {}, ST.admin.bolsas), st = statusOf(e, dec), fav = dec.fav.includes(u.id), inCand = dec.cand.includes(u.id), cmp = UI.cmp.includes(u.id), v = u.vagas[p.ciclo];
   const rev = ST.com.reviews.concat(REVIEWS_SEED).filter(r => r.uni === u.id && r.estado === 'aprovada'); const med = rev.length ? rev.reduce((a, r) => a + Object.values(r.notas).reduce((x, y) => x + y, 0) / 8, 0) / rev.length : null;
   const prox = CIDADES_RAW.concat(EXTRA_VIAGEM.map(x => [x[0], x[1], x[2], x[3], x[4]])).filter(r => r[0] !== c.id).map(r => ({ n: r[1], p: r[2], d: dist(c.lat, c.lon, r[3], r[4]) })).sort((a, b) => a.d - b.d).slice(0, 5);
   const pr = { notas: ['', ''] };
   return `<div class="stack l"><div>${fotosHTML(u, c)}</div>
   <div><div class="row sp" style="align-items:flex-start"><div style="min-width:0"><h2 style="font-size:1.4rem">${esc(u.nome)}</h2><p class="muted">${esc(c.nome)}, ${PAIS_N(u.pais)}</p></div>${st === 'ok' || st === 'conf' ? ring(e.total, st === 'conf' ? 'cgr' : undefined) : ''}</div>
-  <div class="tagrow" style="margin-top:8px">${eligChip(st)}<span class="chip">Confiança ${e.confL.toLowerCase()}</span>${provChips(u)}</div></div>
+  <div class="tagrow" style="margin-top:8px">${eligChip(st)}${provChips(u)}</div></div>
   ${st === 'excl' || st === 'elim' ? '' : `<div class="hl"><p class="small">${esc(e.expl.texto)}</p></div>`}
   <div class="row"><button class="btn ${fav ? 'gold' : ''}" data-act="fav" data-u="${u.id}">${ic('star', 16)} ${fav ? 'Nos favoritos' : 'Adicionar aos favoritos'}</button><button class="btn ghost" data-act="elim" data-u="${u.id}">${ic('x', 16)} Eliminar destino</button><button class="btn ghost" data-act="cmp" data-u="${u.id}">${ic('scale', 16)} ${cmp ? 'Na comparação' : 'Comparar'}</button><a class="btn ghost" href="#uni-${u.id}">Explorar universidade</a><button class="btn ghost" data-act="cand" data-u="${u.id}">${ic('plus', 16)} ${inCand ? 'Na candidatura simulada' : 'Adicionar à candidatura simulada'}</button>${DEC().elimPais.includes(u.pais) ? '' : `<button class="btn danger sm" data-act="elimPais" data-c="${u.pais}">Eliminar ${PAIS_N(u.pais)} inteira</button>`}</div>
   <div><h4>Elegibilidade</h4><ul class="small" style="padding-left:0;list-style:none;margin:8px 0 0;display:flex;flex-direction:column;gap:5px">${e.elig.razoes.map(r => `<li>${r.t === 'ok' ? '<span style="color:var(--ok)">✓</span>' : r.t === 'x' ? '<span style="color:var(--danger)">✗</span>' : r.t === 'i' ? '<span class="muted">ⓘ</span>' : '<span style="color:var(--warn)">?</span>'} ${esc(r.m)}</li>`).join('')}</ul></div>
-  ${st === 'excl' ? '' : `<div><h4>Compatibilidade por critério</h4><div style="margin-top:6px">${CRITERIOS.map(k => { const s = e.sc[k.k]; return `<div class="crit"><span>${k.n}</span><div class="bar"><i style="width:${s == null ? 0 : s}%;background:var(--${s == null ? 'cgr' : cls(s)})"></i></div><b class="num">${s == null ? '—' : Math.round(s)}</b></div>`; }).join('')}</div>
+  ${st === 'excl' ? '' : `<div><h4>Compatibilidade por critério <span class="muted small" style="font-weight:500">· confiança ${e.confL.toLowerCase()}</span></h4><div style="margin-top:6px">${CRITERIOS.map(k => { const s = e.sc[k.k]; return `<div class="crit"><span>${k.n}</span><div class="bar"><i style="width:${s == null ? 0 : s}%;background:var(--${s == null ? 'cgr' : cls(s)})"></i></div><b class="num">${s == null ? '—' : Math.round(s)}</b></div>`; }).join('')}</div>
   <div class="grid g2" style="margin-top:10px"><div><h4 class="small" style="color:var(--ok)">Pontos fortes</h4><p class="small">${e.expl.fortes.slice(0, 3).map(x => CNAME[x.k]).join(', ') || '—'}</p></div><div><h4 class="small" style="color:var(--danger)">Pontos fracos</h4><p class="small">${e.expl.fracos.map(x => CNAME[x.k]).join(', ') || '—'}</p></div></div>
   ${e.nok.length ? `<h4 class="small" style="margin-top:8px">Critérios não satisfeitos</h4><ul class="small" style="margin:4px 0 0;padding-left:18px">${e.nok.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   ${e.miss.length ? `<h4 class="small" style="margin-top:8px">Dados em falta</h4><ul class="small muted" style="margin:4px 0 0;padding-left:18px">${e.miss.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`}
   <div class="card flat"><h4>Vagas e acordo</h4>${acordoHTML(u, p, true)}${semVagasFora(u) ? `<p class="tiny muted" style="margin-top:6px">Fonte: universidades-membro das redes da UC (Rede de Utrecht) e Guia «Outras Mobilidades». Não é a lista de vagas da UC.</p>` : `<p class="tiny muted" style="margin-top:6px">Código UC: ${esc(u.erasmus || u.id)}. Fonte: lista oficial de acordos 2027/28. Os acordos estão em negociação (EWP): a DRI confirma as vagas com os parceiros.</p>`}</div>
   <div class="card flat"><h4>Custo e bolsa estimada</h4><div class="grid g2" style="margin-top:8px"><div class="kpi"><b>${money(f.mensalSem)}</b><span>custo mensal (sem viagens)</span></div><div class="kpi"><b>${u.fora ? '—' : money(f.gr.mensal)}</b><span>${u.fora ? 'sem bolsa Erasmus+' : 'bolsa mensal (grupo ' + f.gr.g + ')'}</span></div><div class="kpi"><b>${u.fora ? money(f.voos || f.lines.voos) : money(f.bolsa)}</b><span>${u.fora ? 'voos ida e volta (estimativa)' : 'bolsa total estimada ' + (f.gr.viagem ? '(incl. viagem ' + money(f.gr.viagem) + ')' : '')}</span></div><div class="kpi"><b style="color:var(--${f.liquidoMensal > (p.orc.mensal - p.orc.viagens) ? 'danger' : 'ok'})">${money(f.liquidoMensal)}</b><span>custo líquido mensal</span></div></div><a class="btn ghost sm" href="#financas" data-act="finDest" data-u="${u.id}" style="margin-top:10px">Abrir simulador financeiro</a></div>
+  <details class="more" data-det="maisInfo" ${UI.maisInfo ? 'open' : ''}><summary>Mais informação: requisitos, a cidade, experiências e destinos próximos</summary><div class="stack l" style="margin-top:10px">
   <div class="card flat"><h4>Requisitos e avaliação</h4><ul class="small" style="padding-left:18px;margin:6px 0 0">${(() => { const rq = reqOf(u); return rq.lang && rq.nivel ? `<li>Língua das aulas: ${IDIOMAS[rq.lang]} ${rq.nivel}${rq.cert === true ? ', certificado exigido' : rq.cert === false ? ', certificado não exigido' : ', certificado não indicado'}.</li>` : '<li>Língua e nível exigidos: não constam da lista oficial (confirmar com o coordenador).</li>'; })()}<li>Semestre: ${semOf(u) ? semOf(u).split('').map(x => x + '.º').join(' e ') : 'não consta da lista oficial'}.</li>${u.aval && u.aval.cont != null ? `<li>Avaliação contínua ${u.aval.cont}% · trabalhos de grupo ${u.aval.grup}%.</li>` : '<li>Modelo de avaliação: ainda não publicado.</li>'}<li>Dificuldade académica: ${u.carga == null ? 'sem dados' : u.carga >= 70 ? 'exigente' : u.carga >= 50 ? 'moderada' : 'ligeira'} ${u.carga == null ? '' : '(carga ' + u.carga + '/100, estimativa simulada)'}.</li></ul></div>
   ${infoLocalHTML(u, c)}
   <div class="card flat"><h4>Experiências de antigos estudantes</h4>${rev.length ? `<p class="small" style="margin-top:6px"><b class="num">${fmt1(med)}</b>/5 · ${rev.length} resposta(s) · mais recente ${rev[0].ano} <span class="chip sim">demonstração</span></p><p class="small muted">“${esc(rev[0].texto)}”</p>` : '<p class="small muted" style="margin-top:6px">Sem avaliações aprovadas para esta universidade.</p>'}<a class="small" href="#comunidade" data-act="comUni" data-u="${u.id}">Ver comunidade</a></div>
-  <div class="card flat"><h4>Destinos próximos para viajar</h4><ul class="small" style="padding-left:18px;margin:6px 0 0">${prox.map(x => `<li>${esc(x.n)}, ${PAIS_N(x.p)} · ${Math.round(x.d)} km</li>`).join('')}</ul><a class="small" href="#viagens" data-act="viagDest" data-u="${u.id}">Planear viagens a partir daqui</a></div></div>`;
+  <div class="card flat"><h4>Destinos próximos para viajar</h4><ul class="small" style="padding-left:18px;margin:6px 0 0">${prox.map(x => `<li>${esc(x.n)}, ${PAIS_N(x.p)} · ${Math.round(x.d)} km</li>`).join('')}</ul><a class="small" href="#viagens" data-act="viagDest" data-u="${u.id}">Planear viagens a partir daqui</a></div></div></details></div>`;
 }
 /* ---------- ações do mapa ---------- */
 const afterDec = () => { save(); refreshAll(); };
-ACT.sel = el => { UI.sel = el.dataset.u; if (UI.vista === 'ranking') { refreshDetalhe(); } else { refreshDetalhe(); const e = evOf(UI.sel); desenharMapa(false); if (e && MAPREF) MAPREF.flyTo([e.c.lat, e.c.lon], Math.max(MAPREF.getZoom(), 5.5), { duration: 1.1 }); } if (innerWidth < 1100) $('#pr').scrollIntoView({ behavior: 'smooth' }); };
+ACT.sel = el => { UI.sel = el.dataset.u; if (UI.vista === 'ranking') { refreshDetalhe(); } else { refreshDetalhe(); const e = evOf(UI.sel); desenharMapa(false); if (e && GLOBO) GLOBO.flyTo(e.c.lat, e.c.lon, Math.min(GLOBO.dist, 1.8), 1200); else if (e && MAPREF) MAPREF.flyTo([e.c.lat, e.c.lon], Math.max(MAPREF.getZoom(), 5.5), { duration: 1.1 }); } if (innerWidth < 1100) $('#pr').scrollIntoView({ behavior: 'smooth' }); };
 function arcLine(c, col, k) { return window.L.polyline(arcPts(ORIGEM.lat, ORIGEM.lon, c.lat, c.lon), { color: col.indexOf('var(') === 0 ? cv(col.slice(4, -1)) : col, weight: k === 'sel' ? 3 : 2, opacity: k === 'hov' ? .95 : .8, className: 'arc ' + k, interactive: false }); }
 function homeMarker(m) { const h = window.L.marker([ORIGEM.lat, ORIGEM.lon], { icon: window.L.divIcon({ className: '', html: '<div class="home"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, zIndexOffset: 900, keyboard: false }).addTo(m); h.bindTooltip('Coimbra', { permanent: true, direction: 'right', offset: [10, 0], className: 'homelb' }); }
-ACT.zona = el => { UI.zona = el.dataset.v; if (MAPREF) { if (UI.zona === 'mundo') MAPREF.flyTo([22, 8], MAPREF.getMinZoom(), { duration: 1.5 }); else MAPREF.flyToBounds(europaBounds(), { maxZoom: 6, duration: 1.5 }); } const bs = document.querySelectorAll('[data-act=zona]'); bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === UI.zona))); };
+ACT.zona = el => { UI.zona = el.dataset.v; if (GLOBO) globoZona(UI.zona, 1500); else if (MAPREF) { if (UI.zona === 'mundo') MAPREF.flyTo([22, 8], MAPREF.getMinZoom(), { duration: 1.5 }); else MAPREF.flyToBounds(europaBounds(), { maxZoom: 6, duration: 1.5 }); } const bs = document.querySelectorAll('[data-act=zona]'); bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === UI.zona))); };
 ACT.rotas = () => { UI.rotas = UI.rotas === false; render(); };
 ACT.vista = el => { UI.vista = el.dataset.v; MAPREF = null; render(); };
 ACT.fav = el => { const d = DEC(), id = el.dataset.u, i = d.fav.indexOf(id); if (i >= 0) { d.fav.splice(i, 1); logDec('Removeste ' + UNI[id].nome + ' dos favoritos'); } else { d.fav.push(id); logDec('Adicionaste ' + UNI[id].nome + ' aos favoritos'); } afterDec(); };
@@ -2188,8 +2255,198 @@ ACT.comparar = () => {
 };
 
 function progZona() { if (UI.progF === 'fora') UI.zona = 'mundo'; else if (UI.progF === 'eu') UI.zona = 'eu'; if (UI.paisF && !UNIS.some(u => u.pais === UI.paisF && (UI.progF === 'fora' ? u.fora : UI.progF === 'eu' ? !u.fora : true))) UI.paisF = '';
-  if (MAPREF) { if (UI.zona === 'mundo') MAPREF.flyTo([22, 8], MAPREF.getMinZoom(), { duration: 1.2 }); else MAPREF.flyToBounds(europaBounds(), { maxZoom: 6, duration: 1.2 }); }
+  if (GLOBO) globoZona(UI.zona, 1300); else if (MAPREF) { if (UI.zona === 'mundo') MAPREF.flyTo([22, 8], MAPREF.getMinZoom(), { duration: 1.2 }); else MAPREF.flyToBounds(europaBounds(), { maxZoom: 6, duration: 1.2 }); }
   document.querySelectorAll('[data-act=zona]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === (UI.zona === 'mundo' ? 'mundo' : 'eu')))); }
+
+/* ===== GLOBO 3D (Three.js, carregado só quando é preciso) ===== */
+let GLOBO = null, THREEP = null;
+const GLOBE_CAP = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
+function loadThree() {
+  if (window.THREE) return Promise.resolve(); if (THREEP) return THREEP;
+  THREEP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = window.THREE_SRC; s.onload = () => res(); s.onerror = () => { THREEP = null; rej(new Error('three')); }; document.head.appendChild(s); });
+  return THREEP;
+}
+let GTEX = { sig: '', cv: null };
+/* textura equirretangular: oceano, países (mesmos dados do mapa plano), países com acordo destacados */
+function globeTexture(elimPais) {
+  const sig = elimPais.join(',') + '|' + Object.keys(PAISES).length; if (GTEX.sig === sig && GTEX.cv) return GTEX.cv;
+  const W = 4096, H = 2048, cv2 = document.createElement('canvas'); cv2.width = W; cv2.height = H; const g = cv2.getContext('2d');
+  const X = lo => (lo + 180) / 360 * W, Y = la => (90 - la) / 180 * H;
+  const og = g.createLinearGradient(0, 0, 0, H); og.addColorStop(0, '#0d3846'); og.addColorStop(.5, '#14586c'); og.addColorStop(1, '#0d3846'); g.fillStyle = og; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,.075)'; g.lineWidth = 1.4;
+  for (let lo = -180; lo <= 180; lo += 30) { g.beginPath(); g.moveTo(X(lo), 0); g.lineTo(X(lo), H); g.stroke(); }
+  for (let la = -60; la <= 60; la += 30) { g.beginPath(); g.moveTo(0, Y(la)); g.lineTo(W, Y(la)); g.stroke(); }
+  const ice = g.createLinearGradient(0, Y(-60), 0, H); ice.addColorStop(0, 'rgba(226,238,238,.0)'); ice.addColorStop(.25, 'rgba(226,238,238,.85)'); ice.addColorStop(1, '#eef5f4'); g.fillStyle = ice; g.fillRect(0, Y(-60), W, H - Y(-60));
+  const rows = (window.WORLD || []).map(r => [r[0], r[2]]).concat(geoFC().features.map(f => [f.properties.id, f.geometry.coordinates]));
+  const cor = id => { const c = ISO2COD[id]; if (!c) return '#c3d1bf'; if (elimPais.includes(c)) return '#8a958d'; return PAISES[c] && PAISES[c].fora ? '#8cbfe0' : '#7fcb98'; };
+  g.lineJoin = 'round'; g.lineWidth = 1.3; g.strokeStyle = 'rgba(16,52,40,.75)';
+  rows.forEach(([id, polys]) => { g.fillStyle = cor(id); polys.forEach(p => { g.beginPath(); p.forEach(r => { r.forEach((pt, i) => { const x = X(pt[0]), y = Y(pt[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); }); g.fill('evenodd'); g.stroke(); }); });
+  GTEX = { sig, cv: cv2 }; return cv2;
+}
+const llv = (lat, lon, r) => { r = r || 1; const f = Math.PI / 180, a = lat * f, b = lon * f; return new THREE.Vector3(r * Math.cos(a) * Math.cos(b), r * Math.sin(a), -r * Math.cos(a) * Math.sin(b)); };
+const PT_VS = `attribute vec3 aCol; attribute float aSize; attribute vec2 aFl; uniform float uScale; uniform float uPR; uniform float uTime; uniform float uSel; uniform float uIn;
+varying vec3 vCol; varying vec2 vFl; varying float vA;
+void main(){ vCol=aCol; vFl=aFl; vec4 wp=modelMatrix*vec4(position,1.); vec4 mv=viewMatrix*wp; gl_Position=projectionMatrix*mv;
+ float f=dot(normalize(wp.xyz),normalize(cameraPosition-wp.xyz)); vA=smoothstep(-.02,.16,f);
+ float pulse=uSel>.5?(1.+.12*sin(uTime*4.)):1.; float dl=fract(sin(dot(position.xy,vec2(12.9898,78.233)))*43758.5453)*.6; float gr=smoothstep(dl,dl+.4,uIn); float zf=(.55+.45*(3./(-mv.z)))*gr; gl_PointSize=min(aSize*pulse*uScale*zf,40.*uPR); }`;
+const PT_FS = `uniform float uSel; uniform float uTime; varying vec3 vCol; varying vec2 vFl; varying float vA;
+void main(){ vec2 p=gl_PointCoord*2.-1.; float r=length(p); if(r>1.) discard; vec3 col; float al=1.;
+ if(uSel>.5){ float ph=fract(uTime*.7); float halo=1.-smoothstep(.05,.0,abs(r-(.45+.55*ph)))*0.; float ringh=smoothstep(.07,.0,abs(r-(.42+.55*ph)))*(1.-ph);
+  float core=1.-smoothstep(.34,.38,r); float rim=smoothstep(.27,.31,r)*core; col=mix(vCol,vec3(1.),rim); al=max(core,ringh*.9); col=mix(vec3(1.),col,core); }
+ else { float ring=smoothstep(.6,.66,r); col=mix(vCol,vec3(1.),ring);
+  if(vFl.y>.5) col=mix(vCol,vec3(1.,.78,.2),ring);
+  if(vFl.x>.5&&ring>.5){ float a=atan(p.y,p.x); float s=step(.5,fract(a*1.9099)); col=mix(vCol,vec3(1.),s); }
+  al=1.-smoothstep(.9,1.,r); }
+ gl_FragColor=vec4(col,al*vA); }`;
+function mkGlobo(el, elimPais, opts) {
+  opts = opts || {};
+  if (!window.THREE || !GLOBE_CAP()) return null; const T = THREE;
+  let R; try { R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+  const PR = Math.min(window.devicePixelRatio || 1, 2); R.setPixelRatio(PR); R.setClearColor(0x000000, 0);
+  const cvs = R.domElement; cvs.className = 'gcanvas'; cvs.setAttribute('aria-hidden', 'true'); el.insertBefore(cvs, el.firstChild);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .05, 100), earth = new T.Group(); scene.add(earth);
+  const S = { el, R, scene, cam, earth, cLat: opts.hero ? 32 : 38, cLon: -12, dist: 3.7, vLat: 0, vLon: 0, auto: !REDUZ() && UI.rodar !== false, userT: 0, fly: null, items: [], city: [], sel: null, arcs: [], dots: [], t0: performance.now(), raf: 0, dead: false, tip: null, drag: null, fitted: false, hero: !!opts.hero, sunLive: UI.sol !== false, in0: performance.now() };
+  /* esfera, atmosfera, estrelas */
+  let tex = new T.CanvasTexture(globeTexture(elimPais)); tex.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); S.tex = tex; S.elimSig = elimPais.join(',');
+  const eMat = new T.ShaderMaterial({ uniforms: { map: { value: tex }, lightDir: { value: new T.Vector3(-.55, .5, .85).normalize() }, uLive: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+    fragmentShader: 'uniform sampler2D map; uniform vec3 lightDir; uniform float uLive; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vec3 c=texture2D(map,vUv).rgb; vec3 n=normalize(vN); float dd=dot(n,normalize(lightDir)); float d=uLive>.5?smoothstep(-.18,.3,dd):max(dd,0.); float amb=uLive>.5?.66:.55; float gain=uLive>.5?.48:.6; float rim=pow(1.-max(dot(n,normalize(vV)),0.),3.); vec3 col=c*(amb+gain*d)+vec3(.30,.70,.62)*rim*.5; if(uLive>.5) col=mix(col*vec3(.82,.9,1.12),col,d); gl_FragColor=vec4(col,1.); }' });
+  S.eMat = eMat; earth.add(new T.Mesh(new T.SphereGeometry(1, 96, 64), eMat));
+  const atm = new T.Mesh(new T.SphereGeometry(1.13, 64, 48), new T.ShaderMaterial({ transparent: true, side: T.BackSide, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: 'varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'varying vec3 vN; void main(){ float i=pow(clamp(.62-dot(vN,vec3(0.,0.,1.)),0.,1.),3.); gl_FragColor=vec4(.42,.86,.7,1.)*i*1.25; }' })); scene.add(atm);
+  const sp = []; for (let i = 0; i < 1400; i++) { const u = Math.random() * 2 - 1, a = Math.random() * 6.2832, s = Math.sqrt(1 - u * u), r = 24 + Math.random() * 6; sp.push(r * s * Math.cos(a), r * u, r * s * Math.sin(a)); }
+  const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); S.stars = new T.Points(sg, new T.PointsMaterial({ color: 0xdfeee6, size: .09, transparent: true, opacity: .75, depthWrite: false })); scene.add(S.stars);
+  /* marcadores */
+  const mkMat = sel => new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: PT_VS, fragmentShader: PT_FS, uniforms: { uScale: { value: 1 }, uPR: { value: PR }, uTime: { value: 0 }, uSel: { value: sel ? 1 : 0 }, uIn: { value: 0 } } });
+  S.mat = mkMat(false); S.selMat = mkMat(true); S.dotMat = mkMat(false); S.homeMat = mkMat(true);
+  const ptsFrom = (list, mat) => { const g = new T.BufferGeometry(), n = list.length; const P = new Float32Array(n * 3), C = new Float32Array(n * 3), Z = new Float32Array(n), F = new Float32Array(n * 2);
+    list.forEach((m, i) => { P.set([m.v.x, m.v.y, m.v.z], i * 3); C.set([m.col.r, m.col.g, m.col.b], i * 3); Z[i] = m.size; F.set([m.conf ? 1 : 0, m.fav ? 1 : 0], i * 2); });
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('aCol', new T.BufferAttribute(C, 3)); g.setAttribute('aSize', new T.BufferAttribute(Z, 1)); g.setAttribute('aFl', new T.BufferAttribute(F, 2));
+    const o = new T.Points(g, mat); o.frustumCulled = false; return o; };
+  S.ptsFrom = ptsFrom;
+  const home = llv(ORIGEM.lat, ORIGEM.lon, 1.012); S.home = ptsFrom([{ v: home, col: new T.Color('#e0b54a'), size: 1.15 }], S.homeMat); earth.add(S.home);
+  /* rótulos HTML (Coimbra e destino selecionado) */
+  const lab = (cls, txt) => { const d = document.createElement('div'); d.className = 'glab ' + cls; d.textContent = txt; el.appendChild(d); return d; };
+  S.labHome = lab('home', 'Coimbra'); S.labSel = lab('sel', ''); S.labSel.hidden = true; S.labTop = []; for (let i = 0; i < 5; i++) { const d = lab('top', ''); d.hidden = true; S.labTop.push(d); }
+  S.labHl = lab('sel hl', ''); S.labHl.hidden = true; S.tipEl = document.createElement('div'); S.tipEl.className = 'gtip'; S.tipEl.hidden = true; el.appendChild(S.tipEl);
+  /* orientação */
+  const apply = () => { earth.rotation.set(S.cLat * Math.PI / 180, (-Math.PI / 2 - S.cLon * Math.PI / 180), 0, 'XYZ'); cam.position.set(0, 0, S.dist); cam.lookAt(0, 0, 0); S.stars.rotation.y = -S.cLon * .002; };
+  const sz = () => { const w = el.clientWidth || 600, h = el.clientHeight || 400; R.setSize(w, h, false); cvs.style.width = '100%'; cvs.style.height = '100%'; cam.aspect = w / h; cam.updateProjectionMatrix();
+    const fit = Math.min(1, w / h) ; S.minD = 1.22; S.maxD = 5; if (!S.fitted) S.dist = Math.max(S.dist, 3.6 / Math.max(.62, fit)); S.mScale = (w < 520 ? 13 : 15) * PR; S.mat.uniforms.uScale.value = S.selMat.uniforms.uScale.value = S.dotMat.uniforms.uScale.value = S.homeMat.uniforms.uScale.value = S.mScale; };
+  S.sz = sz; sz(); apply(); S.apply = apply;
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => sz()) : null; if (ro) ro.observe(el); S.ro = ro;
+  S.flyTo = (lat, lon, d, ms) => { S.auto = false; const k = REDUZ() || ms === 0; if (k) { S.cLat = lat; S.cLon = lon; if (d) S.dist = d; apply(); return; } let dl = ((lon - S.cLon + 540) % 360) - 180; S.fly = { t0: performance.now(), ms: ms || 1400, la0: S.cLat, lo0: S.cLon, d0: S.dist, la1: lat, lo1: S.cLon + dl, d1: d || S.dist }; };
+  S.zoom = f => { S.dist = Math.min(S.maxD, Math.max(S.minD, S.dist * f)); S.fly = null; S.userT = performance.now(); apply(); };
+  /* dados */
+  S.update = (L, dec, selId, rotas) => {
+    const es = dec.elimPais.join(','); if (es !== S.elimSig) { S.elimSig = es; S.tex.image = globeTexture(dec.elimPais); S.tex.needsUpdate = true; }
+    const colOf = e => e.u.fora ? '#3d9be0' : e.st === 'elim' ? '#8a9690' : cv('--' + cls(e.total)) || '#1f6b4f';
+    const by = new Map(); L.forEach(e => { const k = e.u.cidade; if (!by.has(k)) by.set(k, { c: e.c, es: [] }); by.get(k).es.push(e); });
+    S.city = []; const mk = [], mkSel = []; S.selCity = null;
+    by.forEach((g, k) => { g.es.sort((a, b) => b.total - a.total); const best = g.es[0], isSel = g.es.some(e => e.u.id === selId), fav = g.es.some(e => dec.fav.includes(e.u.id)), conf = g.es.every(e => e.st === 'conf');
+      const rec = { id: k, c: g.c, es: g.es, v: llv(g.c.lat, g.c.lon, 1.011), col: new THREE.Color(colOf(best)), size: (best.st === 'elim' ? .5 : .62 + Math.max(0, best.total - 60) / 160) + Math.min(.14, (g.es.length - 1) * .04), fav, conf };
+      S.city.push(rec); if (isSel) { S.selCity = rec; mkSel.push(Object.assign({}, rec, { size: 1.5, v: llv(g.c.lat, g.c.lon, 1.013) })); } else mk.push(rec); });
+    ['pts', 'selP'].forEach(k => { if (S[k]) { earth.remove(S[k]); S[k].geometry.dispose(); S[k] = null; } });
+    S.pts = ptsFrom(mk, S.mat); earth.add(S.pts); if (mkSel.length) { S.selP = ptsFrom(mkSel, S.selMat); earth.add(S.selP); }
+    /* rotas */
+    S.arcs.forEach(a => { earth.remove(a.line); a.line.geometry.dispose(); a.line.material.dispose(); }); S.arcs = []; S.dots.forEach(d => earth.remove(d.o)); S.dots = [];
+    if (rotas) { const seen = new Set(), add = (id, col) => { const u = UNI[id]; if (!u || seen.has(id)) return; seen.add(id); const c = CIDADES[u.cidade], ap = arcPts(ORIGEM.lat, ORIGEM.lon, c.lat, c.lon, 64), ang = dist(ORIGEM.lat, ORIGEM.lon, c.lat, c.lon) / 6371, pts = ap.map((p, i) => { const f = i / (ap.length - 1); return llv(p[0], p[1], 1.006 + (.05 + .2 * Math.min(1, ang / 2.6)) * Math.sin(Math.PI * f)); });
+        const g = new THREE.BufferGeometry().setFromPoints(pts), line = new THREE.Line(g, new THREE.LineDashedMaterial({ color: new THREE.Color(col), dashSize: .022, gapSize: .016, transparent: true, opacity: .95, depthWrite: false })); line.computeLineDistances(); earth.add(line); S.arcs.push({ line });
+        if (!REDUZ() && S.dots.length < 6) { const o = ptsFrom([{ v: pts[0], col: new THREE.Color(col), size: .8 }], S.dotMat); earth.add(o); S.dots.push({ o, pts, ph: Math.random(), dur: id === selId ? 3800 : 5600 }); } };
+      if (selId) add(selId, '#bff5cf'); dec.fav.forEach(id => add(id, '#ffc84a')); dec.cand.forEach(id => add(id, '#69d98a')); }
+    S.topC = L.filter(e => e.st !== 'elim' && e.st !== 'excl').sort((a, b) => b.total - a.total).map(e => by.get(e.u.cidade)).filter((g, i, a) => g && a.indexOf(g) === i && !g.es.some(e => e.u.id === selId)).slice(0, S.hero ? 0 : 5).map(g => S.city.find(c => c.c === g.c)).filter(Boolean);
+    S.labTop.forEach((d, i) => { const c = S.topC[i]; d.hidden = !c; if (c) d.innerHTML = esc(c.c.nome) + ' <b>' + Math.round(c.es[0].total) + '%</b>'; });
+    S.sel = selId; const n = S.selCity; S.labSel.hidden = !n; if (n) S.labSel.textContent = n.c.nome;
+    const cn = $('#cnt'); if (cn) cn.textContent = L.length + ' destinos';
+  };
+  /* interação */
+  const screenOf = v => { const w = v.clone().applyMatrix4(earth.matrixWorld), cd = w.clone().normalize().dot(cam.position.clone().sub(w).normalize()); const p = w.clone().project(cam); return { x: (p.x * .5 + .5) * el.clientWidth, y: (-p.y * .5 + .5) * el.clientHeight, f: cd }; };
+  const pick = (mx, my) => { let b = null, bd = 18 * 18; earth.updateMatrixWorld(); S.city.forEach(m => { const s = screenOf(m.v); if (s.f < .1) return; const d = (s.x - mx) ** 2 + (s.y - my) ** 2; if (d < bd) { bd = d; b = m; } }); return b; };
+  const rect = () => cvs.getBoundingClientRect(); const ptrs = new Map(); let pinch0 = 0;
+  cvs.addEventListener('pointerdown', e => { cvs.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); S.drag = { x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }; S.fly = null; S.auto = false; S.vLat = S.vLon = 0; S.userT = performance.now(); if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch0 = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); } S.tipEl.hidden = true; el.classList.add('grab'); });
+  cvs.addEventListener('pointermove', e => {
+    const r = rect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (ptrs.has(e.pointerId)) { const o = ptrs.get(e.pointerId), dx = e.clientX - o.x, dy = e.clientY - o.y; o.x = e.clientX; o.y = e.clientY;
+      if (ptrs.size === 2) { const a = [...ptrs.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); if (pinch0) S.zoom(pinch0 / d); pinch0 = d; return; }
+      if (S.drag) { S.drag.moved += Math.abs(dx) + Math.abs(dy); const k = (S.dist - 1) * .0021; S.vLon = -dx * k * 57.3; S.vLat = dy * k * 57.3; S.cLon -= dx * k * 57.3; S.cLat = Math.max(-85, Math.min(85, S.cLat + dy * k * 57.3)); S.apply(); } return; }
+    const m = pick(mx, my); cvs.style.cursor = m ? 'pointer' : 'grab';
+    if (m) { const e0 = m.es[0]; S.tipEl.innerHTML = '<b>' + esc(m.c.nome) + '</b>, ' + esc(PAIS_N(m.c.pais)) + '<br>' + m.es.slice(0, 3).map(x => esc(x.u.nome) + ' · ' + Math.round(x.total) + '%' + (x.st === 'conf' ? ' (a confirmar)' : '')).join('<br>') + (m.es.length > 3 ? '<br><span class="muted">+' + (m.es.length - 3) + ' universidades</span>' : '') + '<br><span style="opacity:.8">' + Math.round(kmCoimbra(m.c)).toLocaleString('pt-PT') + ' km de Coimbra</span>';
+      S.tipEl.hidden = false; const tw = S.tipEl.offsetWidth; S.tipEl.style.left = Math.min(Math.max(8, mx + 14), el.clientWidth - tw - 8) + 'px'; S.tipEl.style.top = Math.max(8, my - S.tipEl.offsetHeight - 12) + 'px'; } else S.tipEl.hidden = true; });
+  const up = e => { if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); el.classList.remove('grab'); if (ptrs.size < 2) pinch0 = 0;
+    if (S.drag && S.drag.moved < 6 && ptrs.size === 0) { const r = rect(), m = pick(e.clientX - r.left, e.clientY - r.top); if (m && S.onPick) S.onPick(m); S.vLat = S.vLon = 0; }
+    if (!ptrs.size) S.drag = null; };
+  cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up); cvs.addEventListener('pointerleave', () => { S.tipEl.hidden = true; });
+  cvs.addEventListener('wheel', e => { if (S.hero) return; e.preventDefault(); S.zoom(Math.exp(e.deltaY * .0011)); }, { passive: false });
+  el.addEventListener('keydown', e => { const k = e.key, st = (S.dist - 1) * 6; let h = true; if (k === 'ArrowLeft') S.cLon -= st; else if (k === 'ArrowRight') S.cLon += st; else if (k === 'ArrowUp') S.cLat = Math.min(85, S.cLat + st); else if (k === 'ArrowDown') S.cLat = Math.max(-85, S.cLat - st); else if (k === '+' || k === '=') S.zoom(.85); else if (k === '-') S.zoom(1.18); else h = false; if (h) { e.preventDefault(); S.auto = false; S.fly = null; S.apply(); } });
+  /* ciclo de desenho */
+  let last = performance.now();
+  const loop = now => {
+    if (S.dead) return; S.raf = requestAnimationFrame(loop); if (document.hidden || !el.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (S.fly) { const f = Math.min(1, (now - S.fly.t0) / S.fly.ms), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; S.cLat = S.fly.la0 + (S.fly.la1 - S.fly.la0) * e; S.cLon = S.fly.lo0 + (S.fly.lo1 - S.fly.lo0) * e; S.dist = S.fly.d0 + (S.fly.d1 - S.fly.d0) * e; if (f >= 1) S.fly = null; }
+    else if (!S.drag) { if (Math.abs(S.vLon) + Math.abs(S.vLat) > .02) { S.cLon += S.vLon * .06; S.cLat = Math.max(-85, Math.min(85, S.cLat + S.vLat * .06)); S.vLon *= .92; S.vLat *= .92; } else if (S.auto) S.cLon += dt * 4.5; }
+    if (S.cLon > 180) S.cLon -= 360; if (S.cLon < -180) S.cLon += 360;
+    S.apply(); const t = (now - S.t0) / 1000; const gi = REDUZ() ? 1 : Math.min(1, (now - S.in0 - 250) / 1500); [S.mat, S.selMat, S.dotMat, S.homeMat].forEach(m => { m.uniforms.uTime.value = t; m.uniforms.uIn.value = gi; });
+    S.eMat.uniforms.uLive.value = S.sunLive ? 1 : 0; if (S.sunLive) { const sp = sunPos(); earth.updateMatrixWorld(); S.eMat.uniforms.lightDir.value.copy(llv(sp[0], sp[1], 1).applyQuaternion(earth.quaternion)).normalize(); }
+    S.arcs.forEach(a => { a.line.material.dashOffset -= dt * .05; });
+    S.dots.forEach(d => { const f = (((now / d.dur) + d.ph) % 1), n = d.pts.length - 1, i = Math.min(n - 1, Math.floor(f * n)), k = f * n - i, p = d.pts[i].clone().lerp(d.pts[i + 1], k); const a = d.o.geometry.attributes.position; a.setXYZ(0, p.x, p.y, p.z); a.needsUpdate = true; });
+    earth.updateMatrixWorld(); const h = screenOf(home); S.labHome.style.transform = `translate(${h.x + 10}px,${h.y - 8}px)`; S.labHome.style.opacity = h.f > .12 ? 1 : 0;
+    if (S.selCity) { const s = screenOf(S.selCity.v); S.labSel.style.transform = `translate(${s.x + 14}px,${s.y - 26}px)`; S.labSel.style.opacity = s.f > .12 ? 1 : 0; }
+    S.topC.forEach((c, i) => { const s = screenOf(c.v), d = S.labTop[i]; d.style.transform = `translate(${s.x + 10}px,${s.y - 22}px)`; d.style.opacity = s.f > .25 && S.dist < 3.4 ? .95 : 0; });
+    if (S.hlC) { const s = screenOf(S.hlC.v); S.labHl.hidden = false; S.labHl.style.transform = `translate(${s.x + 14}px,${s.y - 26}px)`; S.labHl.style.opacity = s.f > .12 ? 1 : 0; } else S.labHl.hidden = true;
+    R.render(scene, cam); };
+  S.raf = requestAnimationFrame(loop); S.apply();
+  S.hl = cid => { if (S.hlObj) { S.hlObj.forEach(o => { earth.remove(o); o.geometry.dispose(); if (o.material !== S.selMat) o.material.dispose(); }); S.hlObj = null; } S.hlC = null; if (!cid) return; const m = S.city.find(c => c.id === cid); if (!m || m === S.selCity) return; S.hlC = m; S.labHl.textContent = m.c.nome;
+    const p = S.ptsFrom([Object.assign({}, m, { size: 1.3, v: llv(m.c.lat, m.c.lon, 1.013), col: new T.Color('#ffffff') })], S.selMat); earth.add(p);
+    const ap = arcPts(ORIGEM.lat, ORIGEM.lon, m.c.lat, m.c.lon, 64), ang = dist(ORIGEM.lat, ORIGEM.lon, m.c.lat, m.c.lon) / 6371, pts = ap.map((q, i) => { const f = i / (ap.length - 1); return llv(q[0], q[1], 1.006 + (.05 + .2 * Math.min(1, ang / 2.6)) * Math.sin(Math.PI * f)); });
+    const line = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .85, depthWrite: false })); earth.add(line); S.hlObj = [p, line]; };
+  S.dispose = () => { S.dead = true; cancelAnimationFrame(S.raf); if (S.ro) S.ro.disconnect(); try { scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); S.tex.dispose(); R.dispose(); R.forceContextLoss(); } catch (e) { } try { cvs.remove(); S.labHome.remove(); S.labSel.remove(); S.tipEl.remove(); } catch (e) { } };
+  return S;
+}
+/* vistas pré-definidas */
+function sunPos() { const d = new Date(), h = d.getUTCHours() + d.getUTCMinutes() / 60, y0 = Date.UTC(d.getUTCFullYear(), 0, 0), doy = (d - y0) / 864e5; return [23.44 * Math.sin(2 * Math.PI * (doy - 80) / 365), -(h - 12) * 15]; }
+const GVIEW = { eu: [47, 9, 2.0], mundo: [24, -22, 4.0] };
+function globoZona(z, ms) { if (!GLOBO) return; const v = GVIEW[z === 'mundo' ? 'mundo' : 'eu']; GLOBO.flyTo(v[0], v[1], v[2] * (GLOBO.el.clientWidth < 600 ? 1.25 : 1), ms); }
+function desenharGlobo(fit) {
+  const el = $('#globo'); if (!el) return; const dec = DEC(), L = listaVisivel();
+  const go = () => { if (!GLOBO || GLOBO.el !== el) return; GLOBO.update(L, dec, UI.sel, UI.rotas !== false); if (fit && !GLOBO.fitted) { GLOBO.fitted = true; const e = UI.sel && evOf(UI.sel); if (e) GLOBO.flyTo(e.c.lat, e.c.lon, 1.7, 0); else globoZona(UI.zona, 0); } };
+  if (GLOBO && GLOBO.el === el) { go(); return; }
+  if (el._pend) return; el._pend = true; if (GLOBO) { GLOBO.dispose(); GLOBO = null; }
+  const ph = el.querySelector('.gload'); if (ph) ph.hidden = false;
+  loadThree().then(() => {
+    if (!el.isConnected) return; const g = mkGlobo(el, dec.elimPais); el._pend = false;
+    if (!g) { UI.proj = 'plano'; render(); toast('Este dispositivo não suporta o globo 3D. A mostrar o mapa plano.'); return; }
+    GLOBO = g; g.onPick = m => { tourStop(); let es = m.es, i = es.findIndex(x => x.u.id === UI.sel); const nxt = es[(i + 1) % es.length]; UI.sel = (i >= 0 && es.length > 1 ? nxt : es[0]).u.id; refreshDetalhe(); desenharGlobo(false); g.flyTo(m.c.lat, m.c.lon, Math.min(g.dist, 1.9), 1100); };
+    const ph2 = el.querySelector('.gload'); if (ph2) ph2.hidden = true; go();
+  }).catch(() => { el._pend = false; UI.proj = 'plano'; render(); toast('Não foi possível carregar o globo 3D. A mostrar o mapa plano.'); });
+}
+ACT.proj = el => { UI.proj = el.dataset.v; MAPREF = null; render(); };
+ACT.gzoom = el => { if (GLOBO) GLOBO.zoom(el.dataset.v === 'in' ? .8 : 1.25); };
+ACT.grodar = el => { UI.rodar = UI.rodar === false; if (GLOBO) GLOBO.auto = UI.rodar !== false && !REDUZ(); el.setAttribute('aria-pressed', String(UI.rodar !== false)); };
+ACT.gsol = el => { UI.sol = UI.sol === false; if (GLOBO) GLOBO.sunLive = UI.sol !== false; el.setAttribute('aria-pressed', String(UI.sol !== false)); };
+/* ligação lista ↔ globo: passar o rato numa linha destaca a cidade e a rota no globo */
+document.addEventListener('mouseover', e => { if (!GLOBO || GLOBO.hero) return; const b = e.target.closest && e.target.closest('[data-act=sel][data-u]'); if (b && UNI[b.dataset.u]) GLOBO.hl(UNI[b.dataset.u].cidade); });
+document.addEventListener('mouseout', e => { if (!GLOBO || GLOBO.hero) return; const b = e.target.closest && e.target.closest('[data-act=sel][data-u]'); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) GLOBO.hl(null); });
+/* globo da página inicial: gira sozinho e percorre os destinos em destaque */
+let HERO_T = 0;
+function heroStop() { if (HERO_T) { clearInterval(HERO_T); HERO_T = 0; } }
+function heroGlobo(el, ev) {
+  if (!GLOBE_CAP()) return Promise.resolve(false);
+  return loadThree().then(() => {
+    if (!el.isConnected) return true; if (GLOBO) { GLOBO.dispose(); GLOBO = null; }
+    const g = mkGlobo(el, [], { hero: true }); if (!g) return false; GLOBO = g; const ph = el.querySelector('.gload'); if (ph) ph.hidden = true;
+    const L = ev.map(e => Object.assign({}, e, { st: e.elig.status === '?' ? 'conf' : 'ok' })), dec = { elimPais: [], fav: [], cand: [], elim: [] }, feat = L.filter((e, i, a) => a.findIndex(x => x.u.cidade === e.u.cidade) === i).slice(0, 6);
+    g.update(L, dec, null, true); g.fitted = true; g.auto = !REDUZ(); g.sz();
+    g.onPick = m => { ACT.destaque({ dataset: { u: m.es[0].u.id } }); };
+    const cap = $('#hcap'); let i = 0;
+    const step = () => { if (!el.isConnected || GLOBO !== g) { heroStop(); return; } const e = feat[i++ % feat.length]; g.update(L, dec, e.u.id, true); g.flyTo(e.c.lat, e.c.lon, 2.5, 2200); setTimeout(() => { if (GLOBO === g && !REDUZ()) g.auto = true; }, 2600);
+      if (cap) { cap.style.animation = 'none'; cap.offsetWidth; cap.style.animation = ''; cap.innerHTML = '<b>' + esc(e.c.nome) + '</b>, ' + esc(PAIS_N(e.u.pais)) + '<br><span>' + Math.round(distOrigem(e.c)).toLocaleString('pt-PT') + ' km de Coimbra · compatibilidade de exemplo ' + Math.round(e.total) + '%</span>'; } };
+    setTimeout(step, 1600); heroStop(); HERO_T = setInterval(step, 5200); return true;
+  }).catch(() => false);
+}
+/* animação de reordenação (FLIP): linhas que mudam de posição deslizam em vez de saltar */
+function flipSnap(root) { const m = {}; if (REDUZ() || !root) return m; root.querySelectorAll('[data-act=sel][data-u]').forEach(b => { const t = b.closest('tr') || b; m[b.dataset.u] = t.getBoundingClientRect(); }); return m; }
+function flipPlay(root, m) { if (!root || REDUZ() || !m) return; root.querySelectorAll('[data-act=sel][data-u]').forEach(b => { const o = m[b.dataset.u]; if (!o) return; const t = b.closest('tr') || b, n = t.getBoundingClientRect(), dy = o.top - n.top, dx = o.left - n.left; if ((Math.abs(dy) < 2 && Math.abs(dx) < 2) || Math.abs(dy) > 700 || !t.animate) return; t.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); }); }
 
 /* ===== PAINEL, FINANÇAS, VIAGENS, FICHA DA UNIVERSIDADE ===== */
 const pageWrap = (inner, w) => `<div class="wrap" style="padding-block:28px;${w ? 'max-width:' + w + 'px' : ''}">${inner}</div>`;
@@ -2215,6 +2472,7 @@ VIEWS.painel = {
     const incerto = ev.filter(e => e.elig.status === '?' && e.total >= 70).length; if (incerto) rec.push('Há ' + incerto + ' destino(s) com boa compatibilidade mas elegibilidade por confirmar. Vê-os no mapa a cinzento.');
     if (!g) rec.push('Queres partir com amigos? Em Together cruzas os acordos e vês os riscos de ficarem separados.');
     return pageWrap(`${pageHead('Olá, ' + esc(first) + '.', 'O teu ponto de situação para a mobilidade de 2027/28.', `<a class="btn" href="#mapa">Abrir o mapa</a>`)}
+    ${comecaAqui(p, dec, pc)}
     <div class="grid g4 keep2" style="margin-bottom:16px"><div class="kpi"><b>${pc}%</b><span>perfil preenchido</span><div class="bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div><div class="kpi"><b>${ev.filter(e => e.elig.status === 'ok').length}</b><span>destinos elegíveis · ${ev.filter(e => e.elig.status === '?').length} a confirmar</span></div><div class="kpi"><b>${money(p.orc.mensal)}</b><span>orçamento mensal (com bolsa)</span></div><div class="kpi"><b>${dec.fav.length}</b><span>favoritos · ${dec.elim.length + dec.elimPais.length} eliminados</span></div></div>
     <div class="grid g2" style="align-items:start"><div class="stack"><div class="card"><div class="row sp"><h3>Os teus cinco melhores destinos</h3><span class="chip sim">${SIM}</span></div><div class="stack" style="margin-top:8px">${top.map((e, i) => { const f = finCalc(p, e.u, {}, ST.admin.bolsas); return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap"><div style="min-width:0"><b>${i + 1}. ${esc(e.c.nome)}</b> <span class="muted small">· ${esc(e.u.nome)}</span><br><span class="small muted">${PAIS_N(e.u.pais)} · líquido ${money(f.liquidoMensal)}/mês · ${eligChip(e.elig.status === 'ok' ? 'ok' : 'conf')}</span></div><a href="#mapa" data-act="destaque" data-u="${e.u.id}" class="pill ${e.elig.status === '?' ? 'cgr' : cls(e.total)}" aria-label="Ver ${esc(e.c.nome)} no mapa, ${Math.round(e.total)}%">${Math.round(e.total)}%</a></div>`; }).join('') || '<p class="muted">Sem destinos elegíveis com o teu perfil.</p>'}</div><p class="tiny muted" style="margin-top:8px">A compatibilidade não é a probabilidade de colocação.</p></div>
     <div class="card"><h3>Recomendações personalizadas</h3><ul style="padding-left:18px;margin:8px 0 0" class="small stack">${rec.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
@@ -2299,6 +2557,21 @@ VIEWS.uni = {
   }
 };
 ACT.acadUni = el => { UI.acadUni = el.dataset.u; };
+
+/* percurso guiado de primeira utilização */
+function comecaAqui(p, dec, pc, compact) {
+  if (ST.hideStart) return '';
+  const vis = ST.vis || {}, passos = [
+    ['Confirma o teu perfil', 'Curso, média, orçamento e preferências.', '#perfil', pc >= 100 || !!vis.perfil],
+    ['Vê o mapa', 'Cada marcador mostra a compatibilidade com o teu perfil.', '#mapa', !!vis.mapa],
+    ['Guarda 3 destinos', 'Marca favoritos ou junta-os à candidatura simulada.', '#mapa', dec.fav.length + dec.cand.length >= 3],
+    ['Simula o custo', 'Custo mensal, bolsa e dinheiro que sobra para viajar.', '#financas', !!vis.financas]];
+  const feitos = passos.filter(x => x[3]).length;
+  if (compact) return `<div class="card raise" style="margin-bottom:14px"><div class="row sp"><h4>Começa aqui · ${feitos} de 4</h4><button class="btn ghost sm" data-act="fecharInicio">Dispensar</button></div><div class="stack" style="margin-top:8px;gap:6px">${passos.map((x, i) => `<a class="step ${x[3] ? 'done' : ''}" style="flex-direction:row;align-items:center;gap:10px;padding:8px 10px" href="${x[2]}"><span class="n" style="flex:none">${x[3] ? '✓' : i + 1}</span><span style="min-width:0"><b class="small">${x[0]}</b></span></a>`).join('')}</div></div>`;
+  return `<div class="card raise" style="margin-bottom:16px"><div class="row sp"><h3>Começa aqui · ${feitos} de 4</h3><button class="btn ghost sm" data-act="fecharInicio">Dispensar</button></div>
+  <div class="grid g4 keep2" style="margin-top:10px">${passos.map((x, i) => `<a class="step ${x[3] ? 'done' : ''}" href="${x[2]}"><span class="n">${x[3] ? '✓' : i + 1}</span><b>${x[0]}</b><span class="small muted">${x[1]}</span></a>`).join('')}</div></div>`;
+}
+ACT.fecharInicio = () => { ST.hideStart = true; save(); render(); };
 
 /* ===== ACADÉMICO, COLOCAÇÃO, TOGETHER, COMUNIDADE, ASSISTENTE ===== */
 const TAGN = { fin: 'finanças', mkt: 'marketing', acc: 'contabilidade', org: 'comportamento organizacional', stat: 'estatística', law: 'direito', strat: 'estratégia', intl: 'internacional', res: 'investigação' };
@@ -2658,9 +2931,9 @@ function clearPlanes() { PLANES.forEach(p => { try { p.mk.remove(); } catch (e) 
 let TOUR = null;
 function tourStop() { if (TOUR) { clearInterval(TOUR); TOUR = null; } const b = document.querySelector('[data-act=tour]'); if (b) { b.setAttribute('aria-pressed', 'false'); const s = b.querySelector('.tl'); if (s) s.textContent = 'Visita guiada'; } }
 ACT.tour = () => {
-  if (TOUR) { tourStop(); return; } if (UI.vista !== 'mapa' || !MAPREF) return; const dec = DEC();
+  if (TOUR) { tourStop(); return; } if (UI.vista !== 'mapa' || !(MAPREF || GLOBO)) return; const dec = DEC();
   const ids = EV().filter(e => e.elig.status !== 'x' && statusOf(e, dec) !== 'elim').sort((a, b) => b.total - a.total).slice(0, 8).map(e => e.u.id); if (!ids.length) { toast('Sem destinos para visitar com os filtros atuais.'); return; }
-  let i = 0; const step = () => { if (!MAPREF) { tourStop(); return; } UI.sel = ids[i++ % ids.length]; refreshDetalhe(); desenharMapa(false); const e = evOf(UI.sel); if (e) MAPREF.flyTo([e.c.lat, e.c.lon], 6, { duration: 1.6 }); };
+  let i = 0; const step = () => { if (!(MAPREF || GLOBO)) { tourStop(); return; } UI.sel = ids[i++ % ids.length]; refreshDetalhe(); desenharMapa(false); const e = evOf(UI.sel); if (e && GLOBO) GLOBO.flyTo(e.c.lat, e.c.lon, 1.7, 2200); else if (e) MAPREF.flyTo([e.c.lat, e.c.lon], 6, { duration: 1.6 }); };
   step(); TOUR = setInterval(step, 5200); const b = document.querySelector('[data-act=tour]'); if (b) { b.setAttribute('aria-pressed', 'true'); const s = b.querySelector('.tl'); if (s) s.textContent = 'Parar visita'; }
 };
 function contar(root) {
@@ -2808,8 +3081,8 @@ SUBMIT.pedRev = f => { ST.pedidos.push({ tipo: 'revisao', pid: PA().id, uni: f.u
 /* ===== EVENTOS E ARRANQUE ===== */
 ACT.destaque = el => { if (!ST.sess) startSession('student', 'demoA'); UI.sel = el.dataset.u; UI.vista = 'mapa'; MAPREF = null; go('mapa'); };
 function coreRefresh() {
-  const r = $('#pr'); if (r) r.innerHTML = detalheHTML(); const l = listaVisivel(); const c = $('#cnt'); if (c) c.textContent = l.length + ' destinos';
-  if (UI.vista === 'mapa') desenharMapa(false); else { const v = $('#vista'); if (v) v.innerHTML = rankingHTML(l); }
+  const r = $('#pr'); if (r) { const fm = flipSnap(r); r.innerHTML = detalheHTML(); flipPlay(r, fm); } const l = listaVisivel(); const c = $('#cnt'); if (c) c.textContent = l.length + ' destinos';
+  if (UI.vista === 'mapa') desenharMapa(false); else { const v = $('#vista'); if (v) { const m = flipSnap(v); v.innerHTML = rankingHTML(l); flipPlay(v, m); } }
 }
 const _refreshAll = refreshAll;
 refreshAll = function () { const a = document.activeElement, key = a && (a.dataset.ui ? '[data-ui="' + a.dataset.ui + '"]' : a.dataset.w ? '[data-w="' + a.dataset.w + '"]' : null); _refreshAll(); if (key) { const n = $(key); if (n) n.focus(); } };
@@ -2843,6 +3116,9 @@ function onClick(e) {
   e.preventDefault(); f(el, e);
 }
 function onSubmit(e) { const f = e.target; if (!f.matches || !f.matches('form[data-submit]')) return; e.preventDefault(); const fn = SUBMIT[f.dataset.submit]; if (fn) fn(f, f); }
+/* rede de segurança: se o navegador (ou a janela do artefacto) não disparar 'hashchange', a página muda na mesma */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return; const h = a.getAttribute('href'); if (!h || h.length < 2) return;
+  setTimeout(() => { if (UI.renderedHash === location.hash && location.hash === h) return; if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (x) { } } if (UI.renderedHash !== location.hash) { MAPREF = null; render(); } }, 200); });
 document.addEventListener('click', onClick); document.addEventListener('submit', onSubmit); document.addEventListener('change', onChange);
 document.addEventListener('input', e => { const t = e.target; if (t.type === 'range' || t.dataset.w || t.dataset.ui === 'q' || t.dataset.ui === 'admQ' || t.dataset.ui === 'maxLiq') onChange(e); else if (t.type === 'range') onChange(e); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); });
@@ -2855,6 +3131,9 @@ window.addEventListener('hashchange', () => { UI.sel = UI.sel; MAPREF = null; re
   if (ST.sess && !ST.profiles[ST.sess.pid]) ST.sess = null;
   appShell(); render();
 })();
+
+/* guarda o estado aberto/fechado das secções recolhíveis, para não fecharem quando o painel se redesenha */
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.det) UI[d.dataset.det] = d.open; }, true);
 
 </script>
 </body></html>
