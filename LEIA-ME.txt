@@ -1,0 +1,23 @@
+UC Mobility Match - protótipo de demonstração (site estático)
+
+Esta pasta é o site completo. Não precisa de servidor nem de base de dados: é só pô-la online.
+
+Pôr online em 2 minutos (qualquer uma destas opções)
+1. Netlify Drop: abre app.netlify.com/drop e arrasta esta pasta (ou o ZIP descompactado). Recebes um endereço público de imediato.
+2. GitHub Pages: cria um repositório, carrega estes ficheiros na raiz e ativa Settings > Pages > Deploy from a branch.
+3. Vercel ou Cloudflare Pages: importa a pasta como projeto estático (sem passo de build).
+
+Testar no teu computador
+Abre um terminal nesta pasta e corre:  python3 -m http.server 8000
+Depois abre http://localhost:8000 (não abras o index.html com duplo clique: o navegador bloqueia o carregamento dos mapas).
+
+Ficheiros
+- index.html: a aplicação (HTML, CSS e JavaScript).
+- geo.json e world.json: contornos dos países para o mapa.
+- vendor/: bibliotecas Leaflet, MarkerCluster e SheetJS (Excel), incluídas localmente.
+- Tipos de letra: carregados do Google Fonts quando há ligação à internet; sem ligação usa letras do sistema.
+
+Limites (protótipo)
+- Os dados do utilizador ficam só no navegador (localStorage). Não há contas, nem base de dados, nem ligação ao InforEstudante.
+- Acordos Erasmus+ 2027/28: lista oficial da UC. Destinos fora da Europa (MAUI e AEN): a confirmar com a DRI.
+- Custos, indicadores das cidades, notas de corte e avaliações são estimados ou simulados e vêm identificados como tal.
